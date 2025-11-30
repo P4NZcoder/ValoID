@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VALO MARKET - ซื้อ-ขายไอดี Valorant</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="showPage('home')">
+                <div class="logo-icon">
+                    <i class="fas fa-crosshairs"></i>
+                </div>
+                <span class="logo-text">VALO<span class="accent">MARKET</span></span>
+            </div>
+            
+            <div class="nav-links">
+                <a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">
+                    <i class="fas fa-home"></i> หน้าแรก
+                </a>
+                <a href="#" onclick="showPage('marketplace')" class="nav-link" data-page="marketplace">
+                    <i class="fas fa-store"></i> ตลาด
+                </a>
+                <a href="#" onclick="showPage('sell')" class="nav-link" data-page="sell">
+                    <i class="fas fa-tag"></i> ขายไอดี
+                </a>
+            </div>
+
+            <div class="nav-actions">
+                <div class="coins-display" id="coinsDisplay" style="display: none;">
+                    <i class="fas fa-coins"></i>
+                    <span id="userCoins">0</span>
+                </div>
+                <button class="btn-auth" id="authBtn" onclick="showAuthModal()">
+                    <i class="fas fa-user"></i> เข้าสู่ระบบ
+                </button>
+                <div class="user-menu" id="userMenu" style="display: none;">
+                    <div class="user-avatar" onclick="toggleUserDropdown()">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="userName">User</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="#" onclick="showPage('dashboard')"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                        <a href="#" onclick="showPage('my-purchases')"><i class="fas fa-shopping-bag"></i> รายการซื้อ</a>
+                        <a href="#" onclick="showPage('my-sales')"><i class="fas fa-store"></i> รายการขาย</a>
+                        <a href="#" onclick="showPage('withdraw')"><i class="fas fa-wallet"></i> ถอนเงิน</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" onclick="logout()" class="logout-link"><i class="fas fa-sign-out-alt"></i> ออกจากระบบ</a>
+                    </div>
+                </div>
+                <button class="btn-admin" onclick="showAdminLoginModal()">
+                    <i class="fas fa-shield-alt"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <section id="page-home" class="page active">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        <span class="title-line">ซื้อ-ขาย</span>
+                        <span class="title-line gradient-text">ไอดี VALORANT</span>
+                        <span class="title-line">ปลอดภัย 100%</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        ตลาดซื้อขายไอดี Valorant ที่ใหญ่ที่สุดในไทย พร้อมระบบ Escrow และประกันไอดี
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn-primary btn-large" onclick="showPage('marketplace')">
+                            <i class="fas fa-shopping-cart"></i> ซื้อไอดี
+                        </button>
+                        <button class="btn-secondary btn-large" onclick="showPage('sell')">
+                            <i class="fas fa-tag"></i> ขายไอดี
+                        </button>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="15420">0</span>
+                            <span class="stat-label">ไอดีขายแล้ว</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="8750">0</span>
+                            <span class="stat-label">ผู้ใช้งาน</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-count="99">0</span>
+                            <span class="stat-label">% พอใจ</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="floating-card card-1">
+                        <div class="card-rank radiant">
+                            <i class="fas fa-crown"></i> Radiant
+                        </div>
+                        <div class="card-price">฿12,500</div>
+                    </div>
+                    <div class="floating-card card-2">
+                        <div class="card-rank immortal">
+                            <i class="fas fa-gem"></i> Immortal 3
+                        </div>
+                        <div class="card-price">฿8,900</div>
+                    </div>
+                    <div class="floating-card card-3">
+                        <div class="card-rank diamond">
+                            <i class="fas fa-diamond"></i> Diamond 2
+                        </div>
+                        <div class="card-price">฿3,500</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Section -->
+            <div class="features-section">
+                <h2 class="section-title">ทำไมต้อง <span class="gradient-text">VALO MARKET</span></h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>ระบบ Escrow</h3>
+                        <p>เงินถูกเก็บไว้อย่างปลอดภัยจนกว่าจะได้รับไอดี</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <h3>ประกันไอดี</h3>
+                        <p>ซื้อครั้งแรกฟรี 3 วัน! เลือกประกัน 7/30/60 วัน</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>รับเงินทันที</h3>
+                        <p>ขายให้เว็บโดยตรง รับเงินทันทีหลังตรวจสอบ</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>ซัพพอร์ต 24/7</h3>
+                        <p>ทีมงานพร้อมช่วยเหลือตลอด 24 ชั่วโมง</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Membership Section -->
+            <div class="membership-section">
+                <h2 class="section-title">แพ็กเกจ <span class="gradient-text">สมาชิกผู้ขาย</span></h2>
+                <div class="membership-grid">
+                    <div class="membership-card bronze">
+                        <div class="membership-badge">Bronze</div>
+                        <div class="membership-price">฿99<span>/เดือน</span></div>
+                        <ul class="membership-features">
+                            <li><i class="fas fa-check"></i> ลงขายได้ 5 ไอดี/เดือน</li>
+                            <li><i class="fas fa-check"></i> ค่าธรรมเนียม 10%</li>
+                            <li><i class="fas fa-check"></i> Badge Bronze</li>
+                        </ul>
+                        <button class="btn-membership" onclick="buyMembership('bronze')">สมัครสมาชิก</button>
+                    </div>
+                    <div class="membership-card silver popular">
+                        <div class="popular-tag">ยอดนิยม</div>
+                        <div class="membership-badge">Silver</div>
+                        <div class="membership-price">฿199<span>/เดือน</span></div>
+                        <ul class="membership-features">
+                            <li><i class="fas fa-check"></i> ลงขายได้ 15 ไอดี/เดือน</li>
+                            <li><i class="fas fa-check"></i> ค่าธรรมเนียม 7%</li>
+                            <li><i class="fas fa-check"></i> Badge Silver</li>
+                            <li><i class="fas fa-check"></i> Priority Support</li>
+                        </ul>
+                        <button class="btn-membership" onclick="buyMembership('silver')">สมัครสมาชิก</button>
+                    </div>
+                    <div class="membership-card gold">
+                        <div class="membership-badge">Gold</div>
+                        <div class="membership-price">฿299<span>/เดือน</span></div>
+                        <ul class="membership-features">
+                            <li><i class="fas fa-check"></i> ลงขายไม่จำกัด</li>
+                            <li><i class="fas fa-check"></i> ค่าธรรมเนียม 5%</li>
+                            <li><i class="fas fa-check"></i> Badge Gold</li>
+                            <li><i class="fas fa-check"></i> VIP Support</li>
+                            <li><i class="fas fa-check"></i> โปรโมทหน้าแรก</li>
+                        </ul>
+                        <button class="btn-membership" onclick="buyMembership('gold')">สมัครสมาชิก</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marketplace Page -->
+        <section id="page-marketplace" class="page">
+            <div class="marketplace-container">
+                <div class="marketplace-header">
+                    <h1><i class="fas fa-store"></i> ตลาดไอดี Valorant</h1>
+                    <div class="search-bar">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="ค้นหาไอดี..." oninput="filterListings()">
+                    </div>
+                </div>
+
+                <div class="filter-section">
+                    <div class="filter-group">
+                        <label>ราคา</label>
+                        <select id="filterPrice" onchange="filterListings()">
+                            <option value="">ทั้งหมด</option>
+                            <option value="0-1000">฿0 - ฿1,000</option>
+                            <option value="1000-3000">฿1,000 - ฿3,000</option>
+                            <option value="3000-5000">฿3,000 - ฿5,000</option>
+                            <option value="5000-10000">฿5,000 - ฿10,000</option>
+                            <option value="10000+">฿10,000+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Rank</label>
+                        <select id="filterRank" onchange="filterListings()">
+                            <option value="">ทั้งหมด</option>
+                            <option value="radiant">Radiant</option>
+                            <option value="immortal">Immortal</option>
+                            <option value="ascendant">Ascendant</option>
+                            <option value="diamond">Diamond</option>
+                            <option value="platinum">Platinum</option>
+                            <option value="gold">Gold</option>
+                            <option value="silver">Silver</option>
+                            <option value="bronze">Bronze</option>
+                            <option value="iron">Iron</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Skins</label>
+                        <select id="filterSkins" onchange="filterListings()">
+                            <option value="">ทั้งหมด</option>
+                            <option value="1-10">1-10 Skins</option>
+                            <option value="10-30">10-30 Skins</option>
+                            <option value="30-50">30-50 Skins</option>
+                            <option value="50+">50+ Skins</option>
+                        </select>
+                    </div>
+                    <button class="btn-reset" onclick="resetFilters()">
+                        <i class="fas fa-redo"></i> รีเซ็ต
+                    </button>
+                </div>
+
+                <div class="listings-grid" id="listingsGrid">
+                    <!-- Listings will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Sell Page -->
+        <section id="page-sell" class="page">
+            <div class="sell-container">
+                <h1><i class="fas fa-tag"></i> ขายไอดี Valorant</h1>
+                
+                <div class="sell-options">
+                    <div class="sell-option" onclick="selectSellOption('instant')">
+                        <div class="option-icon instant">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>ขายให้เว็บทันที</h3>
+                        <p>ได้เงินทันทีหลังแอดมินตรวจสอบ<br><span class="fee-note">หักค่าธรรมเนียม 15%</span></p>
+                    </div>
+                    <div class="sell-option selected" onclick="selectSellOption('market')">
+                        <div class="option-icon market">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>ลงขายในตลาด</h3>
+                        <p>ได้ Coins เมื่อมีคนซื้อ<br><span class="fee-note">ถอนเป็นเงินจริงไม่เสียค่าธรรมเนียม</span></p>
+                    </div>
+                </div>
+
+                <form class="sell-form" id="sellForm" onsubmit="submitListing(event)">
+                    <input type="hidden" id="sellType" value="market">
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> ราคา (บาท)</label>
+                            <input type="number" id="listingPrice" required min="100" placeholder="ระบุราคา">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-medal"></i> Rank ปัจจุบัน</label>
+                            <select id="listingRank" required>
+                                <option value="">เลือก Rank</option>
+                                <option value="radiant">Radiant</option>
+                                <option value="immortal3">Immortal 3</option>
+                                <option value="immortal2">Immortal 2</option>
+                                <option value="immortal1">Immortal 1</option>
+                                <option value="ascendant3">Ascendant 3</option>
+                                <option value="ascendant2">Ascendant 2</option>
+                                <option value="ascendant1">Ascendant 1</option>
+                                <option value="diamond3">Diamond 3</option>
+                                <option value="diamond2">Diamond 2</option>
+                                <option value="diamond1">Diamond 1</option>
+                                <option value="platinum3">Platinum 3</option>
+                                <option value="platinum2">Platinum 2</option>
+                                <option value="platinum1">Platinum 1</option>
+                                <option value="gold3">Gold 3</option>
+                                <option value="gold2">Gold 2</option>
+                                <option value="gold1">Gold 1</option>
+                                <option value="silver3">Silver 3</option>
+                                <option value="silver2">Silver 2</option>
+                                <option value="silver1">Silver 1</option>
+                                <option value="bronze3">Bronze 3</option>
+                                <option value="bronze2">Bronze 2</option>
+                                <option value="bronze1">Bronze 1</option>
+                                <option value="iron3">Iron 3</option>
+                                <option value="iron2">Iron 2</option>
+                                <option value="iron1">Iron 1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label><i class="fas fa-palette"></i> จำนวน Skins</label>
+                            <input type="number" id="listingSkins" required min="0" placeholder="จำนวน Skins ทั้งหมด">
+                        </div>
+                        <div class="form-group">
+                            <label><i class="fas fa-medal"></i> Rank สูงสุดที่เคยได้</label>
+                            <select id="listingPeakRank">
+                                <option value="">เลือก Rank</option>
+                                <option value="radiant">Radiant</option>
+                                <option value="immortal3">Immortal 3</option>
+                                <option value="immortal2">Immortal 2</option>
+                                <option value="immortal1">Immortal 1</option>
+                                <option value="ascendant3">Ascendant 3</option>
+                                <option value="ascendant2">Ascendant 2</option>
+                                <option value="ascendant1">Ascendant 1</option>
+                                <option value="diamond3">Diamond 3</option>
+                                <option value="diamond2">Diamond 2</option>
+                                <option value="diamond1">Diamond 1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-star"></i> Skins เด่นๆ ที่มี</label>
+                        <textarea id="listingFeaturedSkins" rows="3" placeholder="เช่น Elderflame Vandal, Prime Phantom, Reaver Operator..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-lightbulb"></i> จุดเด่นของไอดี</label>
+                        <textarea id="listingHighlights" rows="3" placeholder="เช่น มี Battle Pass ครบทุก Season, ไม่เคยโดน Ban, มี Buddy หายาก..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fas fa-image"></i> อัพโหลดรูปภาพ</label>
+                        <div class="image-upload" id="imageUpload">
+                            <input type="file" id="listingImages" multiple accept="image/*" onchange="previewImages(event)">
+                            <div class="upload-placeholder">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>คลิกหรือลากรูปมาวาง</p>
+                                <span>รองรับ JPG, PNG (สูงสุด 5 รูป)</span>
+                            </div>
+                            <div class="image-previews" id="imagePreviews"></div>
+                        </div>
+                    </div>
+
+                    <div class="login-info-section">
+                        <h3><i class="fas fa-key"></i> ข้อมูลล็อกอิน (ส่งให้ผู้ซื้อผ่านระบบ Escrow)</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Riot ID / Email</label>
+                                <input type="text" id="loginId" required placeholder="riot_id@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Password</label>
+                                <input type="password" id="loginPassword" required placeholder="••••••••">
+                            </div>
+                        </div>
+                        <p class="security-note">
+                            <i class="fas fa-lock"></i> ข้อมูลนี้ถูกเข้ารหัสและจะส่งให้ผู้ซื้อหลังยืนยันการชำระเงินเท่านั้น
+                        </p>
+                    </div>
+
+                    <button type="submit" class="btn-primary btn-large btn-submit">
+                        <i class="fas fa-paper-plane"></i> ส่งข้อมูลรอตรวจสอบ
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Dashboard Page -->
+        <section id="page-dashboard" class="page">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
+                    <div class="dashboard-tabs">
+                        <button class="tab-btn active" onclick="switchDashboardTab('overview')">ภาพรวม</button>
+                        <button class="tab-btn" onclick="switchDashboardTab('sales')">ประวัติขาย</button>
+                        <button class="tab-btn" onclick="switchDashboardTab('purchases')">ประวัติซื้อ</button>
+                        <button class="tab-btn" onclick="switchDashboardTab('reviews')">รีวิว</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <!-- Overview Tab -->
+                    <div class="dashboard-tab active" id="tab-overview">
+                        <div class="stats-cards">
+                            <div class="stat-card">
+                                <div class="stat-icon coins">
+                                    <i class="fas fa-coins"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="dashCoins">0</span>
+                                    <span class="stat-label">Coins</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon sales">
+                                    <i class="fas fa-shopping-bag"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="dashSales">0</span>
+                                    <span class="stat-label">ยอดขาย</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon pending">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="dashPending">0</span>
+                                    <span class="stat-label">รอตรวจสอบ</span>
+                                </div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-icon rating">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="dashRating">-</span>
+                                    <span class="stat-label">คะแนนเฉลี่ย</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="withdraw-section">
+                            <h3><i class="fas fa-wallet"></i> ถอนเงิน</h3>
+                            <div class="withdraw-info">
+                                <p>Coins ที่สามารถถอนได้: <strong id="withdrawableCoins">0</strong> Coins</p>
+                                <p>อัตราแลกเปลี่ยน: 1 Coin = 1 บาท</p>
+                            </div>
+                            <div class="withdraw-form">
+                                <input type="number" id="withdrawAmount" placeholder="จำนวน Coins ที่ต้องการถอน" min="100">
+                                <select id="withdrawMethod">
+                                    <option value="bank">โอนเข้าบัญชีธนาคาร</option>
+                                    <option value="promptpay">พร้อมเพย์</option>
+                                    <option value="truewallet">TrueMoney Wallet</option>
+                                </select>
+                                <button class="btn-primary" onclick="requestWithdraw()">
+                                    <i class="fas fa-paper-plane"></i> ส่งคำขอถอนเงิน
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sales Tab -->
+                    <div class="dashboard-tab" id="tab-sales">
+                        <div class="sales-list" id="salesList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Purchases Tab -->
+                    <div class="dashboard-tab" id="tab-purchases">
+                        <div class="purchases-list" id="purchasesList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Reviews Tab -->
+                    <div class="dashboard-tab" id="tab-reviews">
+                        <div class="reviews-list" id="reviewsList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Page -->
+        <section id="page-admin" class="page">
+            <div class="admin-container">
+                <div class="admin-sidebar">
+                    <div class="admin-logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Admin Panel</span>
+                    </div>
+                    <nav class="admin-nav">
+                        <a href="#" class="admin-nav-item active" onclick="switchAdminTab('pending')">
+                            <i class="fas fa-clock"></i> รอตรวจสอบ
+                            <span class="badge" id="pendingBadge">0</span>
+                        </a>
+                        <a href="#" class="admin-nav-item" onclick="switchAdminTab('users')">
+                            <i class="fas fa-users"></i> จัดการผู้ใช้
+                        </a>
+                        <a href="#" class="admin-nav-item" onclick="switchAdminTab('listings')">
+                            <i class="fas fa-list"></i> จัดการประกาศ
+                        </a>
+                        <a href="#" class="admin-nav-item" onclick="switchAdminTab('withdrawals')">
+                            <i class="fas fa-money-bill"></i> คำขอถอนเงิน
+                            <span class="badge" id="withdrawBadge">0</span>
+                        </a>
+                        <a href="#" class="admin-nav-item" onclick="switchAdminTab('disputes')">
+                            <i class="fas fa-exclamation-triangle"></i> Disputes
+                            <span class="badge" id="disputeBadge">0</span>
+                        </a>
+                        <a href="#" class="admin-nav-item" onclick="switchAdminTab('reports')">
+                            <i class="fas fa-chart-bar"></i> รายงาน
+                        </a>
+                    </nav>
+                    <button class="btn-logout" onclick="logoutAdmin()">
+                        <i class="fas fa-sign-out-alt"></i> ออกจากระบบ
+                    </button>
+                </div>
+
+                <div class="admin-content">
+                    <!-- Pending Approvals -->
+                    <div class="admin-tab active" id="admin-pending">
+                        <h2><i class="fas fa-clock"></i> รอตรวจสอบไอดี</h2>
+                        <div class="pending-list" id="pendingList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Users Management -->
+                    <div class="admin-tab" id="admin-users">
+                        <h2><i class="fas fa-users"></i> จัดการผู้ใช้</h2>
+                        <div class="admin-search">
+                            <input type="text" placeholder="ค้นหาผู้ใช้..." id="userSearch">
+                            <button onclick="searchUsers()"><i class="fas fa-search"></i></button>
+                        </div>
+                        <div class="users-table" id="usersTable">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Listings Management -->
+                    <div class="admin-tab" id="admin-listings">
+                        <h2><i class="fas fa-list"></i> จัดการประกาศ</h2>
+                        <div class="listings-table" id="adminListingsTable">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Withdrawals -->
+                    <div class="admin-tab" id="admin-withdrawals">
+                        <h2><i class="fas fa-money-bill"></i> คำขอถอนเงิน</h2>
+                        <div class="withdrawals-list" id="withdrawalsList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Disputes -->
+                    <div class="admin-tab" id="admin-disputes">
+                        <h2><i class="fas fa-exclamation-triangle"></i> Disputes & Claims</h2>
+                        <div class="disputes-list" id="disputesList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- Reports -->
+                    <div class="admin-tab" id="admin-reports">
+                        <h2><i class="fas fa-chart-bar"></i> รายงานยอดขาย</h2>
+                        <div class="report-cards">
+                            <div class="report-card">
+                                <h3>รายได้วันนี้</h3>
+                                <span class="report-value" id="todayRevenue">฿0</span>
+                            </div>
+                            <div class="report-card">
+                                <h3>รายได้เดือนนี้</h3>
+                                <span class="report-value" id="monthRevenue">฿0</span>
+                            </div>
+                            <div class="report-card">
+                                <h3>ยอดขายทั้งหมด</h3>
+                                <span class="report-value" id="totalSales">0</span>
+                            </div>
+                            <div class="report-card">
+                                <h3>ค่าธรรมเนียมที่เก็บได้</h3>
+                                <span class="report-value" id="totalFees">฿0</span>
+                            </div>
+                        </div>
+                        <div class="chart-container" id="salesChart">
+                            <!-- Chart would go here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Listing Detail Page -->
+        <section id="page-listing-detail" class="page">
+            <div class="listing-detail-container" id="listingDetailContent">
+                <!-- Populated by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="authModal">
+        <div class="modal-content auth-modal">
+            <button class="modal-close" onclick="closeAuthModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login')">เข้าสู่ระบบ</button>
+                <button class="auth-tab" onclick="switchAuthTab('register')">สมัครสมาชิก</button>
+            </div>
+
+            <!-- Login Form -->
+            <div class="auth-form active" id="loginForm">
+                <h2>ยินดีต้อนรับกลับ!</h2>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> เบอร์โทรศัพท์</label>
+                    <input type="tel" id="loginPhone" placeholder="0812345678" maxlength="10">
+                </div>
+                <div class="form-group otp-group" id="loginOtpGroup" style="display: none;">
+                    <label><i class="fas fa-key"></i> รหัส OTP</label>
+                    <div class="otp-inputs">
+                        <input type="text" maxlength="1" class="otp-input">
+                        <input type="text" maxlength="1" class="otp-input">
+                        <input type="text" maxlength="1" class="otp-input">
+                        <input type="text" maxlength="1" class="otp-input">
+                        <input type="text" maxlength="1" class="otp-input">
+                        <input type="text" maxlength="1" class="otp-input">
+                    </div>
+                    <button class="btn-resend" onclick="resendOTP()">ส่ง OTP อีกครั้ง</button>
+                </div>
+                <button class="btn-primary btn-large" id="loginBtn" onclick="handleLogin()">
+                    <i class="fas fa-paper-plane"></i> <span>ส่ง OTP</span>
+                </button>
+            </div>
+
+            <!-- Register Form -->
+            <div class="auth-form" id="registerForm">
+                <h2>สมัครสมาชิกใหม่</h2>
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> ชื่อผู้ใช้</label>
+                    <input type="text" id="regUsername" placeholder="Username">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> เบอร์โทรศัพท์</label>
+                    <input type="tel" id="regPhone" placeholder="0812345678" maxlength="10">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-user-tag"></i> ประเภทผู้ใช้</label>
+                    <div class="user-type-select">
+                        <label class="type-option">
+                            <input type="radio" name="userType" value="buyer" checked>
+                            <span class="type-card">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span>ผู้ซื้อ</span>
+                            </span>
+                        </label>
+                        <label class="type-option">
+                            <input type="radio" name="userType" value="seller">
+                            <span class="type-card">
+                                <i class="fas fa-store"></i>
+                                <span>ผู้ขาย</span>
+                            </span>
+                        </label>
+                        <label class="type-option">
+                            <input type="radio" name="userType" value="both">
+                            <span class="type-card">
+                                <i class="fas fa-exchange-alt"></i>
+                                <span>ทั้งคู่</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group otp-group" id="regOtpGroup" style="display: none;">
+                    <label><i class="fas fa-key"></i> รหัส OTP</label>
+                    <div class="otp-inputs">
+                        <input type="text" maxlength="1" class="otp-input">
+                        <input type="text" maxlength="1" class="otp-input">
+                        <input type="text" maxlength="1" class="otp-input">
+                        <input type="text" maxlength="1" class="otp-input">
+                        <input type="text" maxlength="1" class="otp-input">
+                        <input type="text" maxlength="1" class="otp-input">
+                    </div>
+                </div>
+                <button class="btn-primary btn-large" id="regBtn" onclick="handleRegister()">
+                    <i class="fas fa-user-plus"></i> <span>สมัครสมาชิก</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content admin-login-modal">
+            <button class="modal-close" onclick="closeAdminLoginModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="admin-login-content">
+                <div class="admin-login-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h2>เข้าสู่ระบบแอดมิน</h2>
+                <div class="form-group">
+                    <label>รหัสแอดมิน</label>
+                    <input type="password" id="adminCode" placeholder="ใส่รหัสแอดมิน">
+                </div>
+                <button class="btn-primary btn-large" onclick="loginAdmin()">
+                    <i class="fas fa-sign-in-alt"></i> เข้าสู่ระบบ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Purchase Modal -->
+    <div class="modal" id="purchaseModal">
+        <div class="modal-content purchase-modal">
+            <button class="modal-close" onclick="closePurchaseModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="purchase-content" id="purchaseContent">
+                <!-- Populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ID Card Download Modal -->
+    <div class="modal" id="idCardModal">
+        <div class="modal-content id-card-modal">
+            <button class="modal-close" onclick="closeIdCardModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="id-card-container" id="idCardContainer">
+                <!-- Generated ID card will appear here -->
+            </div>
+            <button class="btn-primary btn-large" onclick="downloadIdCard()">
+                <i class="fas fa-download"></i> ดาวน์โหลดการ์ด
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
